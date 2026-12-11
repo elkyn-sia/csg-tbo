@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jelajahi penerapan teori bahasa formal dan automata dalam teknologi.">
+<title>Applications — Little Theory Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="noise"></div><div class="scroll-progress" id="progress"></div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><button class="menu-toggle" aria-label="Buka menu">☰</button><nav class="nav-links"><a href="index.html">Home</a><a href="cfg.html">Learn CFG <span>↗</span></a><a class="active" href="applications.html">Applications <span>↗</span></a></nav><a class="nav-cta" href="#applications">Explore uses <span>↓</span></a></header>
+
+<main>
+<section class="page-hero app-page-hero">
+  <div class="page-hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> LEARNING PATH 02 · THEORY IN PRACTICE</div>
+    <h1 class="word-reveal">THEORY IN<br><span class="gradient-text">ACTION</span><span class="period">.</span></h1>
+    <p class="hero-lead">Bahasa formal dan automata lebih dari konsep abstrak. Keduanya membantu mendeskripsikan, memproses, dan mengenali pola dalam sistem komputasi nyata.</p>
+    <div class="page-tags"><span>COMPILERS</span><span>TEXT PROCESSING</span><span>STATE MACHINES</span><span>PROTOCOLS</span><span>BIOINFORMATICS</span></div>
+  </div>
+  <div class="page-hero-art app-art"><svg class="art-svg" viewBox="0 0 600 520" aria-hidden="true"><circle cx="300" cy="260" r="185" fill="none" stroke="#0e5f42" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 9"/><ellipse cx="300" cy="260" rx="250" ry="105" transform="rotate(32 300 260)" fill="none" stroke="#0e5f42" stroke-opacity=".5" stroke-width="2"/></svg><div class="app-core">⌘</div><div class="app-node app-node-a">01</div><div class="app-node app-node-b">Σ</div><div class="app-node app-node-c">{ }</div><div class="app-node app-node-d">↗</div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
+  <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+</section>
+
+<section class="content-section section-pad" id="applications">
+  <div class="section-kicker">01 / FROM THEORY TO TECHNOLOGY</div>
+  <div class="content-grid">
+    <div>
+      <h2 class="word-reveal">Abstract ideas.<br><em>Practical impact.</em></h2>
+      <p style="margin-top:24px">Teori bahasa formal mempelajari aturan untuk membentuk dan mengenali bahasa. Automata memodelkan mesin abstrak yang memproses input berdasarkan aturan dan state.</p>
+      <p>Keduanya menjadi fondasi penting dalam berbagai bidang ilmu komputer, terutama saat sistem perlu memahami <strong>struktur</strong> dan <strong>pola</strong>: dari kompiler yang membaca kode, mesin pencari pola di teks, sampai protokol jaringan dan struktur RNA.</p>
+    </div>
+    <div class="application-summary"><div class="summary-orbit">Σ</div><div><b>FORMAL LANGUAGES</b><span>Rules · Syntax · Structure</span></div><div class="summary-connector">↓</div><div class="summary-orbit mint-orbit">⌘</div><div><b>AUTOMATA</b><span>States · Transitions · Recognition</span></div><div class="summary-connector">↓</div><div class="summary-result">COMPUTING SYSTEMS</div></div>
+  </div>
+</section>
+
+<section class="application-list section-pad">
+  <div class="section-heading"><div><div class="section-kicker">02 / WHERE YOU'LL FIND THEM</div><h2 class="word-reveal">The theory is <em>everywhere.</em></h2></div><p>Sembilan bidang tempat konsep bahasa formal dan automata bekerja di balik layar.</p></div>
+  <div class="application-cards">
+
+    <article class="application-card"><div class="app-card-visual bg-lav"><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><span>if (x &gt; 0) {</span><span class="indent">print(x);</span><span>}</span></div><span class="chip-tag">E → E + T</span></div><div class="app-card-copy"><div class="card-index">APPLICATION 01</div><h3>Compiler Design</h3><p>Sintaks bahasa pemrograman ditulis dalam BNF/EBNF, yaitu notasi CFG. Parser (LL, LR) dibangkitkan dari grammar oleh yacc, bison, atau ANTLR untuk memeriksa susunan kode.</p><div class="concept-tags"><span>CFG</span><span>BNF / EBNF</span><span>LL / LR parser</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-mint"><div class="regex-search"><span class="search-icon">⌕</span><b>Find a pattern</b><div class="regex-pattern">[A-Z]+\d*</div><div class="regex-match"><i>ABC12</i><i>HELLO</i><i>CODE9</i></div></div></div><div class="app-card-copy"><div class="card-index">APPLICATION 02</div><h3>Text Processing</h3><p>Regular expression mencari dan mencocokkan pola teks, misalnya format angka atau pengenal token (identifier). Mesinnya cukup finite automata karena tidak butuh struktur bersarang.</p><div class="concept-tags"><span>Regular language</span><span>DFA / NFA</span><span>Token</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-yellow"><div class="code-window" style="background:#fff;color:var(--ink)"><div class="window-dots"><i></i><i></i><i></i></div><span>&lt;div&gt;</span><span class="indent" style="color:var(--violet-d)">&lt;p&gt;halo&lt;/p&gt;</span><span>&lt;/div&gt;</span></div><span class="chip-tag">nested tags</span></div><div class="app-card-copy"><div class="card-index">APPLICATION 03</div><h3>Structured Documents</h3><p>XML, HTML, JSON, LaTeX, dan Markdown memakai tag atau kurung bersarang. Struktur seperti ini tak bisa dikenali bahasa reguler, tetapi mudah ditulis dengan CFG.</p><div class="concept-tags"><span>XML</span><span>HTML</span><span>JSON</span><span>Nested structure</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-pink fsm-visual"><div class="state">START</div><div class="state-arrow-x">→</div><div class="state s2">ON</div><div class="state-caption">STATE TRANSITION</div></div><div class="app-card-copy"><div class="card-index">APPLICATION 04</div><h3>Finite State Machine</h3><p>Finite State Machine memodelkan sistem dengan sejumlah state dan transisi. Contohnya alur lampu lalu lintas atau status proses pada aplikasi.</p><div class="concept-tags"><span>DFA</span><span>NFA</span><span>State transition</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-violet protocol-visual"><div class="protocol-node">CLIENT</div><div class="protocol-line"><i></i><i></i></div><div class="protocol-node server-node">SERVER</div><div class="protocol-label" style="color:#fff">REQUEST ↔ RESPONSE</div></div><div class="app-card-copy"><div class="card-index">APPLICATION 05</div><h3>Protocol Design</h3><p>Automata membantu memodelkan urutan status dan aturan komunikasi, serta kapan sistem boleh menerima atau menolak sebuah transisi.</p><div class="concept-tags"><span>State machine</span><span>Transitions</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-sky nlp-visual"><div class="nlp-bubble">How are you?</div><div class="nlp-token-row"><span>How</span><span>are</span><span>you</span><span>?</span></div><div class="nlp-rule">S → NP VP</div></div><div class="app-card-copy"><div class="card-index">APPLICATION 06</div><h3>Natural Language Processing</h3><p>Parsing sintaksis kalimat (S → NP VP …), part-of-speech tagging, dan probabilistic CFG. Sistem NLP modern memakai banyak pendekatan lain, tetapi struktur bahasa tetap konsep penting.</p><div class="concept-tags"><span>Grammar</span><span>Parsing</span><span>Probabilistic CFG</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-pink"><div class="rna"><small>RNA SECONDARY STRUCTURE</small><div class="seq">GGCAAAGCC</div><div class="br">(((...)))</div><small>nested base pairs</small></div></div><div class="app-card-copy"><div class="card-index">APPLICATION 07</div><h3>Bioinformatics</h3><p>Struktur sekunder RNA terbentuk dari pasangan basa yang bersarang. Pola ini dimodelkan dengan stochastic CFG, sama seperti kurung seimbang.</p><div class="concept-tags"><span>Stochastic CFG</span><span>Nested pairs</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-yellow"><div class="fuzz"><div><span>S → aSb</span><span class="ok">aabb ✓</span></div><div><span>generated</span><span class="ok">aaabbb ✓</span></div><div><span>mutated</span><span class="bad">aabbb ✗</span></div></div></div><div class="app-card-copy"><div class="card-index">APPLICATION 08</div><h3>Testing &amp; DSL</h3><p>Grammar dipakai untuk membangkitkan input uji (grammar-based test generation), fuzzing berbasis grammar, dan merancang domain-specific language.</p><div class="concept-tags"><span>Fuzzing</span><span>Test generation</span><span>DSL</span></div></div></article>
+
+    <article class="application-card"><div class="app-card-visual bg-mint control-visual"><div class="control-chip">CONTROL</div><div class="control-path"><span></span><i></i><span></span><i></i><span></span></div><div class="control-caption">INPUT → STATE → OUTPUT</div></div><div class="app-card-copy"><div class="card-index">APPLICATION 09</div><h3>Digital Control Systems</h3><p>Model automata menjelaskan perilaku sistem kontrol berbasis state, misalnya perangkat yang merespons input berbeda sesuai kondisinya saat ini.</p><div class="concept-tags"><span>Automata</span><span>State logic</span></div></div></article>
+  </div>
+</section>
+
+<section class="parse-section section-pad">
+  <div class="parse-grid">
+    <div>
+      <div class="section-kicker">03 / CLOSER LOOK · COMPILERS</div>
+      <h2 class="word-reveal">From grammar to <em>parser.</em></h2>
+      <p>Grammar ekspresi di samping adalah CFG bertingkat. Tingkat bawah (T, F) mengikat lebih kuat sehingga prioritas operator dan asosiatif kiri terdefinisi jelas. Dari grammar seperti inilah generator parser membangun program yang membaca kode.</p>
+      <p>Parsing CFG umum dengan CYK butuh O(n³), sedangkan subkelas deterministik LL(k) dan LR(k) diparse dalam O(n). Karena itu bahasa pemrograman dirancang agar sintaksnya deterministik.</p>
+      <div class="parse-pills"><span>BNF / EBNF</span><span>LL(k)</span><span>LR(k)</span><span>yacc</span><span>bison</span><span>ANTLR</span></div>
+    </div>
+    <pre class="code">E → E + T | T
+T → T * F | F
+F → ( E ) | id
+
+<span class="c">// id + id * id</span>
+E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T
+  ⇒ id+T*F ⇒ id+F*F
+  ⇒ id+id*F ⇒ id+id*id</pre>
+  </div>
+</section>
+
+<section class="compare-section section-pad">
+  <div class="section-heading"><div><div class="section-kicker">04 / PICK THE RIGHT MODEL</div><h2 class="word-reveal">Pick the <em>right model.</em></h2></div><p>Semakin besar kebutuhan memori, semakin kuat mesin yang dibutuhkan. Rangkuman dari materi CFG.</p></div>
+  <div class="compare-grid">
+    <div><h3>Regular vs context-free</h3><p class="sub">When regex is enough, and when you need a CFG.</p>
+      <div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Regular</th><th>Context-free</th></tr></thead><tbody>
+        <tr><td>Memori mesin</td><td>Berhingga (state)</td><td>Stack</td></tr>
+        <tr><td>Spesifikasi</td><td>Regex</td><td>CFG / BNF</td></tr>
+        <tr><td>Struktur bersarang</td><td class="no">Tidak bisa</td><td class="yes">Bisa</td></tr>
+        <tr><td>Contoh</td><td>Token (identifier, angka)</td><td>Sintaks program</td></tr>
+      </tbody></table></div></div>
+    <div><h3>The machine ladder</h3><p class="sub">From finite automata to Turing machines.</p>
+      <div class="table-wrap"><table><thead><tr><th>Machine</th><th>Memory</th><th>Language class</th></tr></thead><tbody>
+        <tr><td>DFA / NFA</td><td>State berhingga</td><td>Reguler</td></tr>
+        <tr><td>DPDA</td><td>State + 1 stack</td><td>DCFL</td></tr>
+        <tr class="hl"><td>NPDA</td><td>State + 1 stack</td><td>CFL</td></tr>
+        <tr><td>LBA</td><td>Pita sepanjang input</td><td>Context-sensitive</td></tr>
+        <tr><td>Mesin Turing</td><td>Pita tak berhingga</td><td>Recursively enumerable</td></tr>
+      </tbody></table></div></div>
+  </div>
+</section>
+
+<section class="takeaway-section section-pad"><div class="takeaway-card"><div class="section-kicker">05 / TAKE THIS WITH YOU</div><h2 class="word-reveal">Understand the model.<br><em>Understand the system.</em></h2><p>Bahasa formal membantu mendeskripsikan pola dan struktur. Automata membantu memodelkan proses pengenalan dan perubahan state. Keduanya memberi cara berpikir yang sistematis saat merancang perangkat lunak dan sistem komputasi.</p><a class="button button-dark" href="cfg.html">Revisit the CFG lesson ↗</a><div class="takeaway-decoration">Σ</div></div></section>
+</main>
+<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><span>Made for curious minds · 2026</span><div><a href="index.html">Home</a><a href="cfg.html">Learn CFG</a></div></footer>
+</body>
+</html>

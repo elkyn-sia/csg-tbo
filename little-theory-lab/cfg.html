@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi lengkap Context-Free Grammar dan Context-Free Language: What, Why, How, Pushdown Automata, contoh dan latihan.">
+<title>Context Free Grammar — Little Theory Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="noise"></div><div class="scroll-progress" id="progress"></div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><button class="menu-toggle" aria-label="Buka menu">☰</button><nav class="nav-links"><a href="index.html">Home</a><a class="active" href="cfg.html">Learn CFG <span>↗</span></a><a href="applications.html">Applications <span>↗</span></a></nav><a class="nav-cta" href="#lesson-map">Lesson map <span>↓</span></a></header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="page-hero cfg-page-hero">
+  <div class="page-hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> LEARNING PATH 01 · GRAMMAR &amp; LANGUAGE</div>
+    <h1 class="word-reveal">CONTEXT FREE<br><span class="gradient-text">GRAMMAR</span><span class="period">.</span></h1>
+    <p class="hero-lead">Bagaimana aturan yang sederhana bisa membentuk struktur yang bermakna? Materi lengkap CFG dan CFL: apa, mengapa, bagaimana, mesinnya, lalu contoh dan latihan.</p>
+    <div class="page-tags"><span>01 / WHAT</span><span>02 / WHY</span><span>03 / HOW</span><span>04 / PDA MACHINE</span><span>05 / EXAMPLES</span></div>
+  </div>
+  <div class="page-hero-art cfg-art"><div class="floating-token token-a">S → aSb</div><div class="floating-token token-b">a<sup>n</sup>b<sup>n</sup></div><div class="floating-token token-c">Σ*</div><svg class="art-svg" viewBox="0 0 600 520" aria-hidden="true"><defs><radialGradient id="sph" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#e6dcff"/><stop offset=".45" stop-color="#8f72f2"/><stop offset="1" stop-color="#3b2299"/></radialGradient><radialGradient id="shade" cx="72%" cy="78%" r="62%"><stop offset="0" stop-color="#190c55" stop-opacity=".38"/><stop offset="1" stop-color="#190c55" stop-opacity="0"/></radialGradient><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs><circle cx="300" cy="260" r="205" fill="none" stroke="#3f26a8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 9"/><ellipse cx="300" cy="260" rx="262" ry="104" transform="rotate(-24 300 260)" fill="none" stroke="#3f26a8" stroke-opacity=".4" stroke-width="2"/><g class="bob"><ellipse cx="300" cy="432" rx="115" ry="15" fill="#3f26a8" opacity=".28" filter="url(#soft)"/><circle cx="300" cy="260" r="125" fill="url(#sph)"/><circle cx="300" cy="260" r="125" fill="url(#shade)"/><text x="300" y="264" text-anchor="middle" dominant-baseline="central" font-size="120" fill="#fff" font-family="DM Mono, monospace">λ</text></g></svg><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
+  <div class="scroll-cue"><span></span> SCROLL TO LEARN</div>
+</section>
+
+<section class="lesson-map section-pad" id="lesson-map">
+  <div class="section-kicker">LESSON MAP</div>
+  <div class="map-items">
+    <a href="#what"><b>01</b><span>What</span><small>Apa itu CFG dan CFL, serta tempatnya di hierarki Chomsky.</small><i>↘</i></a>
+    <a href="#why"><b>02</b><span>Why</span><small>Mengapa perlu CFG: apa yang tak bisa dilakukan bahasa reguler.</small><i>↘</i></a>
+    <a href="#how"><b>03</b><span>How</span><small>Derivasi, parse tree, ambiguitas, CNF, CYK, pumping lemma.</small><i>↘</i></a>
+    <a href="#machine"><b>04</b><span>PDA Machine</span><small>Pushdown Automata dan ekuivalensinya dengan CFG.</small><i>↘</i></a>
+    <a href="#examples"><b>05</b><span>Examples</span><small>Contoh berpenyelesaian, latihan, dan kunci jawaban.</small><i>↘</i></a>
+  </div>
+</section>
+
+<div class="lesson-layout">
+<aside class="toc" aria-label="Daftar isi">
+  <div class="toc-title">ON THIS PAGE</div>
+  <a class="ch" href="#what">01 · What</a>
+  <a class="sub" href="#s1-1">1.1 Intuition</a><a class="sub" href="#s1-2">1.2 Formal definition</a><a class="sub" href="#s1-3">1.3 Chomsky hierarchy</a>
+  <a class="ch" href="#why">02 · Why</a>
+  <a class="sub" href="#s2-1">2.1 Limits of regular languages</a><a class="sub" href="#s2-2">2.2 Practical uses</a><a class="sub" href="#s2-3">2.3 Why CFG fits</a>
+  <a class="ch" href="#how">03 · How</a>
+  <a class="sub" href="#s3-1">3.1 Derivations</a><a class="sub" href="#s3-2">3.2 Parse tree</a><a class="sub" href="#s3-3">3.3 Ambiguity</a><a class="sub" href="#s3-4">3.4 Designing a CFG</a><a class="sub" href="#s3-5">3.5 Simplifying a CFG</a><a class="sub" href="#s3-6">3.6 CNF dan CYK</a><a class="sub" href="#s3-7">3.7 Closure &amp; pumping</a><a class="sub" href="#s3-8">3.8 Decidability</a>
+  <a class="ch" href="#machine">04 · PDA Machine</a>
+  <a class="sub" href="#s4-1">4.1 What is a PDA</a><a class="sub" href="#s4-2">4.2 How a PDA works</a><a class="sub" href="#lab">PDA Lab</a><a class="sub" href="#s4-3">4.3 CFG ↔ PDA</a><a class="sub" href="#s4-4">4.4 DPDA vs NPDA</a>
+  <a class="ch" href="#examples">05 · Examples</a>
+  <a class="sub" href="#s5-1">Worked examples</a><a class="sub" href="#s5-2">Practice &amp; answers</a><a class="sub" href="#cheat">Cheat sheet</a><a class="sub" href="#refs">Further reading</a>
+</aside>
+
+<div class="lesson-body">
+
+<!-- ================= 01 WHAT ================= -->
+<header class="chapter ch-lav" id="what"><div class="ch-num">01</div><div><div class="kicker">WHAT · THE FOUNDATION</div><h2 class="word-reveal">What are <em>CFG and CFL?</em></h2><p>Aturan penulisan ulang yang menghasilkan string, dan himpunan string yang dihasilkannya.</p></div></header>
+
+<article class="topic" id="s1-1">
+  <h3><span class="num">1.1</span> Intuition</h3>
+  <div class="split">
+    <div>
+      <p><strong>Context-Free Grammar (CFG)</strong> adalah sekumpulan aturan penulisan ulang (<em>production rules</em>) yang menghasilkan string. Setiap aturan berbentuk <strong>satu variabel → string apa pun</strong>. Kata <em>context-free</em> berarti variabel di ruas kiri boleh diganti <strong>tanpa melihat simbol di kiri/kanannya</strong> (tanpa konteks).</p>
+      <p><strong>Context-Free Language (CFL)</strong> adalah himpunan semua string yang dapat dihasilkan oleh suatu CFG. Bahasa ini juga identik dengan bahasa yang dikenali oleh sebuah <strong>Pushdown Automaton</strong> (lihat bab 04).</p>
+    </div>
+    <div class="callout def" style="margin-top:0"><div><h4>Key idea</h4><p>Di mana pun variabel <code>A</code> muncul, ia boleh diganti dengan <code>γ</code> bila ada aturan <code>A → γ</code>. Simbol di sekitarnya (konteks) tidak dilirik sama sekali.</p><pre class="code" style="margin:10px 0 0">x A y  ⇒  x γ y</pre></div></div>
+  </div>
+</article>
+
+<article class="topic" id="s1-2">
+  <h3><span class="num">1.2</span> Formal definition</h3>
+  <div class="split">
+    <div class="formula-card"><div class="formula-head"><span>CFG = 4-TUPLE  G = (V, Σ, R, S)</span><span class="tiny-star">✳</span></div>
+      <div class="formula-row"><b>V</b><div><strong>Variables</strong><small>Himpunan berhingga variabel (non-terminal).</small></div></div>
+      <div class="formula-row"><b>Σ</b><div><strong>Terminals</strong><small>Himpunan berhingga terminal (alfabet), dengan V ∩ Σ = ∅.</small></div></div>
+      <div class="formula-row"><b>R</b><div><strong>Production rules</strong><small>Aturan berbentuk A → γ dengan A ∈ V dan γ ∈ (V ∪ Σ)*.</small></div></div>
+      <div class="formula-row"><b>S</b><div><strong>Start symbol</strong><small>S ∈ V, simbol awal proses derivasi.</small></div></div>
+    </div>
+    <div>
+      <div class="callout def" style="margin-top:0"><div><h4>Derivation relation</h4><p><code>uAv ⇒ uγv</code> bila <code>A → γ ∈ R</code>. Notasi <code>⇒*</code> berarti nol langkah atau lebih.</p><p><code>L(G) = { w ∈ Σ* | S ⇒* w }</code></p><p>Bahasa L disebut <strong>context-free</strong> bila L = L(G) untuk suatu CFG G.</p></div></div>
+      <div class="definition-band"><span class="definition-icon">✳</span><div><small>KEY IDEA</small><p>CFG menentukan <b>bagaimana struktur bahasa dibentuk</b> melalui aturan produksi.</p></div></div>
+    </div>
+  </div>
+
+  <h4>Example 1: the language a<sup>n</sup>b<sup>n</sup></h4>
+  <div class="split">
+    <div>
+      <p>G = ({S}, {a, b}, R, S) dengan aturan:</p>
+      <pre class="code">S → a S b | ε</pre>
+      <p>Menurunkan <strong>aaabbb</strong>:</p>
+      <pre class="code">S ⇒ aSb ⇒ aaSbb ⇒ aaaSbbb ⇒ aaabbb
+<span class="c">(pakai S → aSb tiga kali, lalu S → ε)</span></pre>
+      <p>Jadi L(G) = { a<sup>n</sup>b<sup>n</sup> | n ≥ 0 } = {ε, ab, aabb, aaabbb, …}. Bahasa ini <strong>tidak reguler</strong>, tetapi context-free.</p>
+      <div class="string-chips"><span>ε</span><span>ab</span><span>aabb</span><span>aaabbb</span></div>
+    </div>
+    <div class="lab-card">
+      <div class="formula-head"><span>DERIVATION LAB</span><span class="live-pill">LIVE EXAMPLE</span></div>
+      <div class="rule-line">S → aSb | ε</div>
+      <div class="n-pick" id="n-pick">Choose n: <button data-n="1">1</button><button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button></div>
+      <div class="derivation-steps" id="derivation-steps"></div>
+      <div class="derivation-controls"><button class="button button-primary" id="next-step">Next step <span>↗</span></button><button class="reset-button" id="reset-step">Reset ↺</button></div>
+      <p class="micro-copy" id="step-explain">Mulai dari start symbol S.</p>
+    </div>
+  </div>
+</article>
+
+<article class="topic" id="s1-3">
+  <h3><span class="num">1.3</span> Relation to the Chomsky hierarchy</h3>
+  <p>Pada tahun 1956–1959 Noam Chomsky mengklasifikasikan grammar menjadi empat tipe berdasarkan bentuk aturan produksinya. Semakin tinggi nomor tipe, semakin <em>terbatas</em> grammar-nya, dan semakin <em>sederhana</em> mesin pengenalnya. Tipe 2 (CFG) berada di tengah.</p>
+  <div class="table-wrap"><table><thead><tr><th>Type</th><th>Grammar</th><th>Rule form</th><th>Language</th><th>Recognizing machine</th></tr></thead><tbody>
+    <tr><td>3</td><td>Regular</td><td><code>A → aB</code> atau <code>A → a</code> (right-linear)</td><td>Reguler</td><td>Finite Automata (DFA/NFA), regex</td></tr>
+    <tr class="hl"><td>2</td><td>Context-Free</td><td><code>A → γ</code> (ruas kiri tepat 1 variabel)</td><td>Context-free</td><td>Pushdown Automata (PDA)</td></tr>
+    <tr><td>1</td><td>Context-Sensitive</td><td><code>αAβ → αγβ</code>, |γ| ≥ 1 (bergantung konteks α, β)</td><td>Context-sensitive</td><td>Linear Bounded Automata</td></tr>
+    <tr><td>0</td><td>Unrestricted</td><td><code>α → β</code> tanpa batasan</td><td>Recursively enumerable</td><td>Mesin Turing</td></tr>
+  </tbody></table></div>
+
+  <div class="split even" style="align-items:center;margin-top:26px">
+    <div>
+      <div class="nest n0"><span class="nl">TYPE 0 – Recursively Enumerable <small>(Mesin Turing)</small></span>
+        <div class="nest n1"><span class="nl">TYPE 1 – Context-Sensitive <small>(LBA)</small></span>
+          <div class="nest n2"><span class="nl">TYPE 2 – Context-Free <small>(PDA)</small></span><span class="here">KAMU DI SINI ↗</span>
+            <div class="nest n3"><span class="nl">TYPE 3 – Regular <small>(FA / regex)</small></span><p class="ex">contoh: (ab)*, a*b*</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap">Gambar 1. Hierarki Chomsky: Regular ⊂ Context-Free ⊂ Context-Sensitive ⊂ Recursively Enumerable (semua inklusi bersifat <strong>proper</strong>/ketat).</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">What does this relation mean?</h4>
+      <ul>
+        <li><strong>Setiap bahasa reguler adalah CFL.</strong> Grammar reguler memang CFG dengan batasan ekstra. Dari sisi mesin: PDA dapat meniru FA dengan mengabaikan stack-nya.</li>
+        <li><strong>Tidak sebaliknya.</strong> a<sup>n</sup>b<sup>n</sup> adalah CFL tetapi bukan reguler (FA tidak bisa menghitung tanpa batas).</li>
+        <li><strong>CFL bukan segalanya.</strong> a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> bukan CFL (hanya context-sensitive); stack tidak cukup untuk menyamakan <em>tiga</em> hitungan.</li>
+        <li><strong>Mengapa “context-free”?</strong> Aturan tipe 1 boleh berbentuk αAβ → αγβ (A hanya boleh diganti bila diapit α dan β). Pada tipe 2 cukup A → γ, sehingga A selalu bisa diganti di mana pun ia muncul.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap"><table><thead><tr><th>Class</th><th>Example languages</th><th>Relation</th></tr></thead><tbody>
+    <tr><td>Reguler</td><td>(ab)*, a*b*, {w | w diakhiri 101}</td><td>–</td></tr>
+    <tr><td>CFL \ Reguler</td><td>{a<sup>n</sup>b<sup>n</sup>}, palindrom {ww<sup>R</sup>}, kurung seimbang</td><td>Bukan reguler</td></tr>
+    <tr><td>CSL \ CFL</td><td>{a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>}, {ww}, {a<sup>n²</sup>}</td><td>Bukan CFL</td></tr>
+    <tr><td>RE \ CSL (dan seterusnya)</td><td>Himpunan program yang berhenti (halting problem)</td><td>Bukan CSL</td></tr>
+  </tbody></table></div>
+</article>
+
+<!-- ================= 02 WHY ================= -->
+<header class="chapter ch-mint" id="why"><div class="ch-num">02</div><div><div class="kicker">WHY · THE MOTIVATION</div><h2 class="word-reveal">Why do we <em>need CFG?</em></h2><p>Karena banyak struktur nyata bersarang dan butuh penghitungan tak terbatas, yang di luar jangkauan bahasa reguler.</p></div></header>
+
+<article class="topic" id="s2-1">
+  <h3><span class="num">2.1</span> Limits of regular languages</h3>
+  <p>Finite automata hanya punya <strong>memori berhingga</strong> (jumlah state tetap). Untuk menerima a<sup>n</sup>b<sup>n</sup> mesin harus mengingat berapa banyak “a” yang sudah dibaca — n bisa sebesar apa pun, sehingga butuh state tak berhingga. Akibatnya FA gagal untuk semua pola yang membutuhkan <strong>penghitungan tak terbatas</strong> atau <strong>struktur bersarang</strong>, misalnya:</p>
+  <div class="grid-4">
+    <div class="card lav"><div class="ico">( )</div><h4>Balanced parentheses</h4><p><code>(((())))</code> — setiap “(” harus punya “)” pasangannya.</p></div>
+    <div class="card mint"><div class="ico">&lt;/&gt;</div><h4>Nested HTML tags</h4><p><code>&lt;div&gt;&lt;p&gt;…&lt;/p&gt;&lt;/div&gt;</code></p></div>
+    <div class="card yellow"><div class="ico">+×</div><h4>Arithmetic expressions</h4><p><code>(3 + 4) * (5 − 2)</code> dengan kurung bersarang.</p></div>
+    <div class="card pink"><div class="ico">{ }</div><h4>Program blocks</h4><p><code>begin … begin … end … end</code></p></div>
+  </div>
+  <div class="callout warn"><div><h4>Nested clauses</h4><p>“tikus [yang dikejar kucing [yang dipelihara Ani]] lari”.</p></div></div>
+  <div class="definition-band mint-band"><span class="definition-icon">⌘</span><div><small>KEY IDEA</small><p>CFG menambah kemampuan <b>rekursi</b>: variabel boleh muncul lagi di ruas kanannya (S → aSb). Rekursi inilah yang memodelkan struktur bersarang. Pada mesin, rekursi ini setara dengan <b>stack</b>.</p></div></div>
+</article>
+
+<article class="topic" id="s2-2">
+  <h3><span class="num">2.2</span> Practical uses of CFG</h3>
+  <div class="grid-3">
+    <div class="card lav"><div class="ico">⌘</div><h4>Programming languages &amp; compilers</h4><p>Sintaks bahasa ditulis dalam BNF/EBNF (notasi CFG); parser (LL, LR) dibangkitkan dari grammar oleh yacc/bison/ANTLR.</p></div>
+    <div class="card mint"><div class="ico">&lt;/&gt;</div><h4>Structured documents</h4><p>XML, HTML, JSON, LaTeX, Markdown: struktur tag/kurung bersarang.</p></div>
+    <div class="card yellow"><div class="ico">NP</div><h4>Natural language processing</h4><p>Parsing sintaksis kalimat (S → NP VP …), part-of-speech tagging, probabilistic CFG.</p></div>
+    <div class="card pink"><div class="ico">RNA</div><h4>Bioinformatics</h4><p>Struktur sekunder RNA (pasangan basa bersarang) dimodelkan dengan stochastic CFG.</p></div>
+    <div class="card sky"><div class="ico">✓</div><h4>Specification &amp; testing</h4><p>Grammar-based test generation, fuzzing berbasis grammar, domain-specific language (DSL).</p></div>
+    <div class="card" style="background:var(--dark);color:#fff"><div class="ico">→</div><h4 style="color:#fff">See it in action</h4><p style="color:var(--on-dark)">Bidang-bidang ini dibahas lebih jauh di halaman Applications.</p><p style="margin-top:10px"><a class="text-link" style="color:var(--yellow)" href="applications.html">Buka Applications <span>↗</span></a></p></div>
+  </div>
+</article>
+
+<article class="topic" id="s2-3">
+  <h3><span class="num">2.3</span> Why CFG fits</h3>
+  <div class="grid-4">
+    <div class="card lav"><h4>Expressive</h4><p>Jauh lebih kuat daripada regex, tetapi masih punya mesin sederhana (PDA).</p></div>
+    <div class="card mint"><h4>Efficient to parse</h4><p>Algoritma umum CYK O(n³); subkelas deterministik (LL(k), LR(k)) diparse dalam O(n).</p></div>
+    <div class="card yellow"><h4>Many decidable properties</h4><p>Keanggotaan string, kekosongan, dan keberhinggaan bahasa (bagian 3.8).</p></div>
+    <div class="card pink"><h4>Human-readable</h4><p>Aturan produksi menyerupai definisi rekursif.</p></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Regular languages</th><th>Context-free languages</th></tr></thead><tbody>
+    <tr><td>Memori mesin</td><td>Berhingga (state)</td><td>Tak berhingga terstruktur (stack)</td></tr>
+    <tr><td>Spesifikasi</td><td>Regex / grammar reguler</td><td>CFG / BNF</td></tr>
+    <tr><td>Struktur bersarang</td><td class="no">Tidak bisa</td><td class="yes">Bisa</td></tr>
+    <tr><td>Contoh</td><td>Pengenal token (identifier, angka)</td><td>Sintaks program, kurung seimbang</td></tr>
+    <tr><td>Tertutup terhadap irisan &amp; komplemen</td><td class="yes">Ya</td><td class="no">Tidak</td></tr>
+  </tbody></table></div>
+</article>
+
+<!-- ================= 03 HOW ================= -->
+<header class="chapter ch-yellow" id="how"><div class="ch-num">03</div><div><div class="kicker">HOW · THE PROCESS</div><h2 class="word-reveal">How to <em>work with CFG</em></h2><p>Derivasi, parse tree, ambiguitas, merancang grammar, bentuk normal, CYK, pumping lemma, dan decidability.</p></div></header>
+
+<article class="topic" id="s3-1">
+  <h3><span class="num">3.1</span> Derivations: leftmost and rightmost</h3>
+  <p>Derivasi adalah urutan penerapan aturan dari S sampai terbentuk string terminal. Bila di setiap langkah variabel <strong>paling kiri</strong> yang diganti, disebut <strong>leftmost derivation</strong>; bila paling kanan, <strong>rightmost derivation</strong>.</p>
+  <div class="split even">
+    <div><p style="margin-bottom:0">Grammar ekspresi sederhana:</p>
+<pre class="code">E → E + T | T
+T → T * F | F
+F → ( E ) | id</pre></div>
+    <div class="callout warn" style="margin-top:20px"><div><h4>Note</h4><p>Grammar ini sudah <strong>bertingkat</strong>: E untuk penjumlahan, T untuk perkalian, F untuk faktor. Itulah yang menentukan prioritas operator (lihat 3.2 dan 3.3).</p></div></div>
+  </div>
+  <span class="code-label">LEFTMOST for id + id * id</span>
+<pre class="code">E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ id+F*F ⇒ id+id*F ⇒ id+id*id</pre>
+  <span class="code-label">RIGHTMOST for id + id * id</span>
+<pre class="code">E ⇒ E+T ⇒ E+T*F ⇒ E+T*id ⇒ E+F*id ⇒ E+id*id ⇒ T+id*id ⇒ F+id*id ⇒ id+id*id</pre>
+</article>
+
+<article class="topic" id="s3-2">
+  <h3><span class="num">3.2</span> Parse trees</h3>
+  <p>Parse tree menggambarkan derivasi sebagai pohon: akar = S, simpul dalam = variabel, daun = terminal (atau ε); membaca daun dari kiri ke kanan menghasilkan string (<em>yield</em>). Satu parse tree dapat mewakili beberapa urutan derivasi (leftmost, rightmost, dll.), tetapi hanya punya <strong>satu</strong> leftmost derivation dan <strong>satu</strong> rightmost derivation. Parse tree dari <code>id + id * id</code> pada grammar di atas:</p>
+  <div class="tree-wrap">
+    <svg viewBox="0 0 640 350" role="img" aria-label="Parse tree id + id * id">
+      <g class="edge-g">
+        <line class="edge" x1="320" y1="34" x2="160" y2="104"/><line class="edge" x1="320" y1="34" x2="320" y2="104"/><line class="edge" x1="320" y1="34" x2="480" y2="104"/>
+        <line class="edge" x1="160" y1="104" x2="160" y2="174"/><line class="edge" x1="160" y1="174" x2="160" y2="244"/><line class="edge" x1="160" y1="244" x2="160" y2="314"/>
+        <line class="edge hl-edge" x1="480" y1="104" x2="400" y2="174"/><line class="edge hl-edge" x1="480" y1="104" x2="480" y2="174"/><line class="edge hl-edge" x1="480" y1="104" x2="560" y2="174"/>
+        <line class="edge hl-edge" x1="400" y1="174" x2="400" y2="244"/><line class="edge hl-edge" x1="400" y1="244" x2="400" y2="314"/><line class="edge hl-edge" x1="560" y1="174" x2="560" y2="244"/>
+      </g>
+      <g>
+        <circle class="nv" cx="320" cy="34" r="23"/><text x="320" y="34">E</text>
+        <circle class="nv" cx="160" cy="104" r="23"/><text x="160" y="104">E</text>
+        <circle class="nt" cx="320" cy="104" r="23"/><text x="320" y="104">+</text>
+        <circle class="nv" cx="480" cy="104" r="23"/><text x="480" y="104">T</text>
+        <circle class="nv" cx="160" cy="174" r="23"/><text x="160" y="174">T</text>
+        <circle class="nv" cx="160" cy="244" r="23"/><text x="160" y="244">F</text>
+        <circle class="nt" cx="160" cy="314" r="23"/><text x="160" y="314">id</text>
+        <circle class="nv" cx="400" cy="174" r="23"/><text x="400" y="174">T</text>
+        <circle class="nt" cx="480" cy="174" r="23"/><text x="480" y="177">*</text>
+        <circle class="nv" cx="560" cy="174" r="23"/><text x="560" y="174">F</text>
+        <circle class="nv" cx="400" cy="244" r="23"/><text x="400" y="244">F</text>
+        <circle class="nt" cx="400" cy="314" r="23"/><text x="400" y="314">id</text>
+        <circle class="nt" cx="560" cy="244" r="23"/><text x="560" y="244">id</text>
+      </g>
+    </svg>
+  </div>
+  <div class="chips"><span style="background:var(--lav)">● variabel</span><span style="background:var(--mint)">● terminal</span><span style="background:#fff;color:var(--pink-d)">━ cabang perkalian (lebih dalam)</span></div>
+  <p style="margin-top:16px">Perhatikan perkalian (<code>*</code>) berada <strong>lebih dalam</strong> di pohon daripada penjumlahan — inilah cara grammar menegakkan <strong>prioritas operator</strong>: <code>id*id</code> dihitung dulu, baru dijumlahkan dengan <code>id</code> pertama.</p>
+</article>
+
+<article class="topic" id="s3-3">
+  <h3><span class="num">3.3</span> Ambiguity</h3>
+  <p>Grammar <strong>ambigu</strong> bila ada string yang memiliki <strong>dua parse tree berbeda</strong> (ekuivalen: dua leftmost derivation berbeda). Ambiguitas berbahaya pada bahasa pemrograman karena satu program bisa bermakna ganda.</p>
+  <div class="callout warn"><div><h4>Example: an ambiguous grammar</h4><p><code>E → E + E | E * E | id</code></p><p>String <code>id + id * id</code> punya dua parse tree:</p>
+    <div class="grid-2"><div class="card yellow" style="box-shadow:none"><h4>Tree A</h4><p><code>id + (id * id)</code> → hasil 1 + 2·3 = <strong>7</strong></p></div><div class="card pink" style="box-shadow:none"><h4>Tree B</h4><p><code>(id + id) * id</code> → hasil (1+2)·3 = <strong>9</strong></p></div></div></div></div>
+  <div class="callout ok"><div><h4>Solution</h4><p>Tulis ulang grammar bertingkat seperti di 3.1 (<code>E → E+T | T</code>, <code>T → T*F | F</code>, <code>F → (E) | id</code>). Tingkat bawah (T, F) mengikat lebih kuat sehingga prioritas dan asosiatif kiri terdefinisi satu-satunya.</p></div></div>
+  <ul>
+    <li><strong>Dangling else</strong>: <code>if a then if b then x else y</code> — else milik <code>if</code> yang mana? Diselesaikan dengan aturan “else cocok dengan if terdekat” dalam grammar atau parser.</li>
+    <li>Ambiguitas <strong>tidak dapat dideteksi secara otomatis</strong> untuk CFG sembarang (masalahnya undecidable).</li>
+    <li>Ada CFL yang <strong>inherently ambiguous</strong> — semua grammar-nya ambigu, mis. {a<sup>i</sup>b<sup>j</sup>c<sup>k</sup> | i = j atau j = k}.</li>
+  </ul>
+</article>
+
+<article class="topic" id="s3-4">
+  <h3><span class="num">3.4</span> Designing a CFG</h3>
+  <div class="callout ok"><div><h4>Practical recipes</h4>
+    <div class="grid-3" style="margin-top:8px">
+      <div class="card" style="box-shadow:none"><h4>The “wrapping” pattern</h4><p>Hitungan bersarang: <code>S → x S y | ε</code> menyamakan jumlah x dan y (mulai dari bagian terluar).</p></div>
+      <div class="card" style="box-shadow:none"><h4>Union</h4><p>Bila L = L₁ ∪ L₂, buat <code>S → S₁ | S₂</code>.</p></div>
+      <div class="card" style="box-shadow:none"><h4>Concatenation</h4><p>Bila L = L₁L₂, buat <code>S → S₁S₂</code>.</p></div>
+      <div class="card" style="box-shadow:none"><h4>Kleene star</h4><p>Buat <code>S → S₁S | ε</code>.</p></div>
+      <div class="card" style="box-shadow:none"><h4>Split the cases</h4><p>Untuk “≠”: buat satu kasus “lebih banyak” dan satu kasus “lebih sedikit”.</p></div>
+      <div class="card" style="box-shadow:none"><h4>Test it</h4><p>Turunkan string terpendek yang termasuk dan yang tidak termasuk bahasa.</p></div>
+    </div></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Language</th><th>CFG</th><th>Explanation</th></tr></thead><tbody>
+    <tr><td>{a<sup>n</sup>b<sup>n</sup> | n ≥ 0}</td><td><code>S → aSb | ε</code></td><td>Pasangkan a luar dengan b luar.</td></tr>
+    <tr><td>{a<sup>n</sup>b<sup>2n</sup> | n ≥ 0}</td><td><code>S → aSbb | ε</code></td><td>Tiap a diikuti dua b.</td></tr>
+    <tr><td>{a<sup>n</sup>b<sup>m</sup>c<sup>m</sup>d<sup>n</sup>}</td><td class="wrap"><code>S → aSd | T</code><br><code>T → bTc | ε</code></td><td>Dua lapisan pembungkus bersarang.</td></tr>
+    <tr><td>{a<sup>i</sup>b<sup>j</sup> | i ≠ j}</td><td class="wrap"><code>S → aSb | A | B</code><br><code>A → aA | a</code><br><code>B → bB | b</code></td><td>Samakan sebagian, sisanya a (A) atau b (B) minimal satu.</td></tr>
+    <tr><td>Palindrom atas {a,b}</td><td><code>S → aSa | bSb | a | b | ε</code></td><td>Cocokkan huruf kedua ujung; tengah boleh a, b, atau kosong.</td></tr>
+    <tr><td>Kurung seimbang</td><td><code>S → (S)S | ε</code></td><td>Satu pasang kurung lalu sisanya seimbang.</td></tr>
+    <tr><td>#a = #b (urutan bebas)</td><td><code>S → aSbS | bSaS | ε</code></td><td>Tiap a dipasangkan b (atau sebaliknya) di mana pun.</td></tr>
+    <tr><td>{a<sup>i</sup>b<sup>j</sup>c<sup>k</sup> | i = j atau j = k}</td><td class="wrap"><code>S → T | U</code><br><code>T → XC, X → aXb | ε, C → cC | ε</code><br><code>U → AY, A → aA | ε, Y → bYc | ε</code></td><td>Union dari dua kasus; masing-masing konkatenasi.</td></tr>
+    <tr><td>(ab)* (reguler)</td><td><code>S → abS | ε</code></td><td>Bahasa reguler tentu CFL.</td></tr>
+  </tbody></table></div>
+</article>
+
+<article class="topic" id="s3-5">
+  <h3><span class="num">3.5</span> Simplifying a CFG</h3>
+  <p>Sebelum dikonversi ke bentuk normal, grammar dibersihkan dengan urutan berikut:</p>
+  <ol class="steps">
+    <li><div><strong>Hapus ε-production</strong> (A → ε): cari variabel <em>nullable</em>; untuk tiap aturan, tambahkan semua versi di mana kombinasi variabel nullable dihilangkan.</div></li>
+    <li><div><strong>Hapus unit production</strong> (A → B): ganti dengan semua aturan B → γ menjadi A → γ.</div></li>
+    <li><div><strong>Hapus simbol useless</strong>: variabel yang tidak menurunkan string terminal, atau tidak terjangkau dari S.</div></li>
+  </ol>
+</article>
+
+<article class="topic" id="s3-6">
+  <h3><span class="num">3.6</span> Chomsky Normal Form (CNF) and the CYK algorithm</h3>
+  <div class="callout def"><div><h4>Definition: CNF</h4><p>CFG dalam CNF bila setiap aturan berbentuk <code>A → BC</code> (dua variabel) atau <code>A → a</code> (satu terminal), serta boleh <code>S → ε</code> bila S tidak muncul di ruas kanan. <strong>Teorema:</strong> setiap CFG dapat diubah menjadi CNF yang ekuivalen.</p></div></div>
+  <h4>Converting to CNF</h4>
+  <ol class="steps">
+    <li><div>Tambah start baru <code>S₀ → S</code>.</div></li>
+    <li><div>Hapus ε-production.</div></li>
+    <li><div>Hapus unit production.</div></li>
+    <li><div>Ganti terminal di aturan panjang dengan variabel baru (<code>a → A_a</code>).</div></li>
+    <li><div>Pecah aturan dengan ≥3 variabel menjadi rantai aturan berpasangan.</div></li>
+  </ol>
+  <h4>Example 2: converting G: S → aSb | ε</h4>
+<pre class="code">Awal       : S  → aSb | ε
+1. S0      : S0 → S ;  S → aSb | ε
+2. -ε      : S nullable → S → aSb | ab ;  S0 → S | ε
+3. -unit   : S0 → S diganti → S0 → aSb | ab | ε
+4. terminal: A → a ,  B → b
+             S  → ASB | AB ;  S0 → ASB | AB | ε
+5. biner   : X → SB
+             S  → AX | AB ;  S0 → AX | AB | ε
+Hasil CNF  : S0 → AX | AB | ε
+             S  → AX | AB
+             X  → SB
+             A  → a ;  B → b
+Cek aabb   : S0 ⇒ AX ⇒ ASB ⇒ AABB ⇒ aabb</pre>
+  <h4>The CYK algorithm (string membership in O(n³))</h4>
+  <p>Untuk grammar CNF dan string w = w₁…wₙ, bangun tabel T[i, j] = himpunan variabel yang menurunkan wᵢ…wⱼ. Isi untuk panjang 1 dari aturan A → a; untuk panjang lebih besar, A ∈ T[i, j] bila ada pemisah k dan aturan A → BC dengan B ∈ T[i, k] dan C ∈ T[k+1, j]. String diterima bila S ∈ T[1, n].</p>
+  <p><strong>Example 3</strong> — apakah <code>aabb</code> diterima oleh <code>S → AX | AB, X → SB, A → a, B → b</code>? (posisi 1..4 = a a b b)</p>
+  <div class="table-wrap"><table class="cyk"><thead><tr><th>Length</th><th>T[1,*]</th><th>T[2,*]</th><th>T[3,*]</th><th>T[4,*]</th></tr></thead><tbody>
+    <tr><td>1 (satu huruf)</td><td>{A}</td><td>{A}</td><td>{B}</td><td>{B}</td></tr>
+    <tr><td>2</td><td>T[1,2] = ∅ <small>(AA tak ada aturan)</small></td><td>T[2,3] = {S} <small>(AB → S)</small></td><td>T[3,4] = ∅ <small>(BB tak ada aturan)</small></td><td></td></tr>
+    <tr><td>3</td><td>T[1,3] = ∅</td><td>T[2,4] = {X} <small>(S·B → X)</small></td><td></td><td></td></tr>
+    <tr class="hl"><td>4</td><td>T[1,4] = {S} (A·X → S) ✔ diterima</td><td></td><td></td><td></td></tr>
+  </tbody></table></div>
+</article>
+
+<article class="topic" id="s3-7">
+  <h3><span class="num">3.7</span> Closure properties and the Pumping Lemma</h3>
+  <div class="table-wrap"><table><thead><tr><th>Operation</th><th>Closed for CFL?</th><th>Reason</th></tr></thead><tbody>
+    <tr><td>Union</td><td class="yes">Ya</td><td><code>S → S₁ | S₂</code></td></tr>
+    <tr><td>Konkatenasi</td><td class="yes">Ya</td><td><code>S → S₁S₂</code></td></tr>
+    <tr><td>Kleene star</td><td class="yes">Ya</td><td><code>S → S₁S | ε</code></td></tr>
+    <tr><td>Reversal</td><td class="yes">Ya</td><td>Balik ruas kanan semua aturan</td></tr>
+    <tr><td>Irisan dengan bahasa reguler</td><td class="yes">Ya</td><td>Produk PDA × DFA</td></tr>
+    <tr><td>Irisan dua CFL</td><td class="no">Tidak</td><td>{a<sup>n</sup>b<sup>n</sup>c<sup>m</sup>} ∩ {a<sup>m</sup>b<sup>n</sup>c<sup>n</sup>} = {a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>} bukan CFL</td></tr>
+    <tr><td>Komplemen</td><td class="no">Tidak</td><td>Dari De Morgan: bila tertutup terhadap komplemen dan union, maka tertutup terhadap irisan (kontradiksi)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><div><h4>Theorem: Pumping Lemma for CFLs</h4><p>Jika L adalah CFL, ada bilangan <strong>p</strong> (panjang pumping) sehingga setiap s ∈ L dengan |s| ≥ p dapat ditulis <strong>s = uvxyz</strong> dengan: (1) |vxy| ≤ p, (2) |vy| ≥ 1, (3) uv<sup>i</sup>xy<sup>i</sup>z ∈ L untuk semua i ≥ 0.</p><p>Kegunaan: <strong>membuktikan suatu bahasa bukan CFL</strong> (bila lemma dilanggar). Lemma tidak bisa dipakai untuk membuktikan bahasa itu CFL.</p></div></div>
+  <h4>Example 4: L = {a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> | n ≥ 0} is not a CFL</h4>
+  <ol class="steps">
+    <li><div>Andaikan L CFL dengan panjang pumping p. Pilih <strong>s = a<sup>p</sup>b<sup>p</sup>c<sup>p</sup></strong> ∈ L, |s| ≥ p.</div></li>
+    <li><div>Untuk pemecahan s = uvxyz apa pun dengan |vxy| ≤ p: substring vxy <strong>tidak mungkin memuat a dan c sekaligus</strong>, sebab di antara a terakhir dan c pertama ada p buah b. Jadi vxy hanya mencakup satu atau dua jenis huruf.</div></li>
+    <li><div>Karena |vy| ≥ 1, memompa (i = 2 atau i = 0) mengubah jumlah paling banyak <strong>dua</strong> jenis huruf, sedangkan jenis ketiga tetap. Hitungan tidak lagi sama, sehingga uv<sup>2</sup>xy<sup>2</sup>z ∉ L.</div></li>
+    <li><div>Kontradiksi dengan lemma, jadi L bukan CFL. ∎</div></li>
+  </ol>
+</article>
+
+<article class="topic" id="s3-8">
+  <h3><span class="num">3.8</span> Decidability: what can and cannot be decided</h3>
+  <div class="table-wrap"><table><thead><tr><th>Question about CFG G</th><th>Decidable?</th><th>Method / note</th></tr></thead><tbody>
+    <tr><td>Apakah w ∈ L(G)?</td><td class="yes">Ya</td><td>CYK, O(n³)</td></tr>
+    <tr><td>Apakah L(G) = ∅?</td><td class="yes">Ya</td><td>Cek apakah S berupa simbol yang menurunkan terminal</td></tr>
+    <tr><td>Apakah L(G) berhingga?</td><td class="yes">Ya</td><td>Analisis siklus pada CNF</td></tr>
+    <tr><td>Apakah L(G) = Σ*?</td><td class="no">Tidak</td><td>Undecidable</td></tr>
+    <tr><td>Apakah L(G₁) = L(G₂)?</td><td class="no">Tidak</td><td>Undecidable</td></tr>
+    <tr><td>Apakah G ambigu?</td><td class="no">Tidak</td><td>Undecidable</td></tr>
+  </tbody></table></div>
+</article>
+
+<!-- ================= 04 MACHINE ================= -->
+<header class="chapter ch-pink" id="machine"><div class="ch-num">04</div><div><div class="kicker">THE MACHINE · PUSHDOWN AUTOMATA</div><h2 class="word-reveal">Meet the <em>Pushdown Automaton.</em></h2><p>Mesin yang mengenali CFL: NFA-ε dengan stack sebagai memori tambahan.</p></div></header>
+
+<article class="topic" id="s4-1">
+  <h3><span class="num">4.1</span> What is a PDA?</h3>
+  <p>PDA adalah <strong>NFA-ε yang dilengkapi stack</strong> (tumpukan LIFO berkapasitas tak terbatas). Stack hanya bisa diakses lewat <strong>push</strong> (menaruh simbol di atas) dan <strong>pop</strong> (mengambil simbol teratas). Stack inilah “memori” tambahan yang memungkinkan PDA menghitung dan mencocokkan struktur bersarang. PDA standar bersifat <strong>non-deterministik</strong>.</p>
+  <div class="machine-visual"><div class="machine-node input-node"><small>INPUT</small><b>a a b b</b><span>string</span></div><div class="machine-arrow">→</div><div class="machine-node pda-node"><div class="pda-circle">PDA</div><b>Finite control</b><span>State transitions</span></div><div class="machine-arrow">↔</div><div class="machine-node stack-node"><small>STACK</small><div class="stack-blocks"><i>$</i><i>A</i><i>A</i></div><span>Last in, first out</span></div><div class="machine-arrow">→</div><div class="machine-node output-node"><small>RESULT</small><b>ACCEPT</b><span>or reject</span></div></div>
+  <div class="machine-explain"><div><b>01 / Read input</b><p>Mesin membaca simbol input satu per satu.</p></div><div><b>02 / Use stack</b><p>Stack menyimpan informasi untuk membantu proses pengenalan pola.</p></div><div><b>03 / Decide</b><p>Mesin menentukan apakah string diterima sesuai aturan bahasa.</p></div></div>
+  <div class="callout def"><div><h4>Formal definition: PDA</h4><p>PDA adalah 6-tuple <strong>P = (Q, Σ, Γ, δ, q₀, F)</strong>:</p>
+    <ul><li><strong>Q</strong> : himpunan state berhingga; <strong>Σ</strong> : alfabet input; <strong>Γ</strong> : alfabet stack;</li>
+    <li><strong>δ</strong> : Q × Σ<sub>ε</sub> × Γ<sub>ε</sub> → 𝒫(Q × Γ<sub>ε</sub>) (fungsi transisi; Σ<sub>ε</sub> = Σ ∪ {ε}, Γ<sub>ε</sub> = Γ ∪ {ε});</li>
+    <li><strong>q₀ ∈ Q</strong> : state awal; <strong>F ⊆ Q</strong> : himpunan state akhir.</li></ul>
+    <p>Notasi pada diagram: <code>a, x → y</code> berarti “baca a dari input, pop x dari stack, push y”. Bila a = ε tidak ada input yang dibaca; bila x = ε tidak ada pop; bila y = ε tidak ada push. Simbol <code>$</code> lazim dipakai sebagai penanda dasar stack.</p>
+    <p><strong>Penerimaan:</strong> string diterima bila ada satu urutan komputasi yang membaca seluruh input dan berakhir di state akhir (<em>acceptance by final state</em>). Varian lain: <em>acceptance by empty stack</em> — kedua cara ekuivalen dalam kekuatan.</p></div></div>
+  <p><strong>Konfigurasi</strong> (instantaneous description) ditulis <code>(q, sisa input, isi stack)</code> dengan puncak di kiri; langkah komputasi ditulis <code>⊢</code>.</p>
+</article>
+
+<article class="topic" id="s4-2">
+  <h3><span class="num">4.2</span> How a PDA works</h3>
+  <h4 style="margin-top:0">Example 5: a PDA for {a<sup>n</sup>b<sup>n</sup> | n ≥ 0}</h4>
+  <p>Idea: setiap a yang dibaca di-<strong>push</strong> sebagai A; setiap b yang dibaca men-<strong>pop</strong> satu A. Bila input habis tepat saat hanya $ tersisa, terima.</p>
+<pre class="code">Transisi (a, x → y):
+  q0 --(ε, ε → $)--> q1          <span class="c">taruh penanda dasar stack</span>
+  q1 --(a, ε → A)--> q1          <span class="c">a : push A</span>
+  q1 --(b, A → ε)--> q2          <span class="c">b pertama : pop A</span>
+  q2 --(b, A → ε)--> q2          <span class="c">b berikutnya : pop A</span>
+  q1 --(ε, $ → ε)--> q3          <span class="c">n = 0 : langsung ke state akhir</span>
+  q2 --(ε, $ → ε)--> q3          <span class="c">semua A habis : ke state akhir</span>
+State akhir F = { q3 }</pre>
+  <p>Jejak komputasi untuk <strong>aabb</strong> (puncak stack di kiri):</p>
+<pre class="code">(q0, aabb, ε) ⊢ (q1, aabb, $)
+              ⊢ (q1,  abb, A$)      <span class="c">baca a, push A</span>
+              ⊢ (q1,   bb, AA$)     <span class="c">baca a, push A</span>
+              ⊢ (q2,    b, A$)      <span class="c">baca b, pop A</span>
+              ⊢ (q2,    ε, $)       <span class="c">baca b, pop A</span>
+              ⊢ (q3,    ε, ε)       <span class="c">pop $ → state akhir, input habis: DITERIMA</span></pre>
+  <p>Untuk <strong>aab</strong>: setelah b pertama stack = A$, input habis, tidak bisa mencapai q3 (butuh $ di puncak) → <strong>ditolak</strong>. Untuk <strong>abb</strong>: b kedua tidak punya A untuk di-pop → mesin macet → <strong>ditolak</strong>.</p>
+
+  <div class="sim" id="lab"><div class="sim-head"><div><h4>PDA Lab — a<sup>n</sup>b<sup>n</sup></h4><p class="sub">Ketik string a/b lalu jalankan mesin langkah demi langkah. Perhatikan stack, state, dan jejak komputasinya.</p></div><span class="live-pill">INTERACTIVE</span></div>
+    <div class="sim-input"><label for="sim-input">STRING INPUT</label><input id="sim-input" type="text" value="aabb" maxlength="16" autocomplete="off" spellcheck="false" aria-label="String input"><button class="button button-ghost" id="sim-reset" style="padding:11px 20px">Load ↺</button></div>
+    <div class="sim-ex" id="sim-ex"><span style="color:var(--on-dark-2)">Examples:</span><button data-s="aabb">aabb ✓</button><button data-s="aaabbb">aaabbb ✓</button><button data-s="">ε ✓</button><button data-s="aab">aab ✗</button><button data-s="abb">abb ✗</button><button data-s="ba">ba ✗</button></div>
+    <div class="sim-grid">
+      <div><div class="sim-panel"><h5>INPUT TAPE</h5><div class="tape" id="sim-tape"></div><h5 style="margin-top:18px">STATE</h5><div class="states" id="sim-states"></div></div>
+        <div class="sim-log" id="sim-log" aria-live="polite"></div></div>
+      <div class="sim-panel"><h5>STACK</h5><div class="stack-view" id="sim-stack"></div></div>
+    </div>
+    <div class="sim-msg" id="sim-msg"></div>
+    <div class="sim-controls"><button class="button button-primary" id="sim-next">Next step <span>↗</span></button><button class="button button-ghost" id="sim-back">← Back</button><button class="button button-ghost" id="sim-auto">▶ Auto-play</button></div>
+  </div>
+
+  <h4>Example 6: a PDA for even palindromes {ww<sup>R</sup> | w ∈ {a,b}*} (needs nondeterminism)</h4>
+  <p>Idea: push setiap huruf di paruh pertama; pada titik tengah mesin “menebak” (non-deterministik) untuk pindah fase; di paruh kedua setiap huruf harus sama dengan puncak stack lalu di-pop.</p>
+<pre class="code">q0 --(ε, ε → $)--> q1
+q1 --(a, ε → a)--> q1 ;  q1 --(b, ε → b)--> q1     <span class="c">fase push</span>
+q1 --(ε, ε → ε)--> q2                              <span class="c">TEBAK titik tengah</span>
+q2 --(a, a → ε)--> q2 ;  q2 --(b, b → ε)--> q2     <span class="c">fase pencocokan</span>
+q2 --(ε, $ → ε)--> q3                              <span class="c">q3 = state akhir</span></pre>
+  <p>Untuk <strong>abba</strong>: push a, b → tebak tengah → baca b (cocok, pop) → baca a (cocok, pop) → pop $ → diterima. Mesin deterministik tidak bisa mengetahui kapan paruh pertama berakhir, sehingga bahasa ini <strong>bukan DCFL</strong>.</p>
+</article>
+
+<article class="topic" id="s4-3">
+  <h3><span class="num">4.3</span> CFG ↔ PDA equivalence</h3>
+  <div class="callout def"><div><h4>Theorem</h4><p>Suatu bahasa adalah context-free <strong>jika dan hanya jika</strong> ada PDA yang mengenalinya. (Chomsky 1962, Evey 1963; pembuktian lewat dua konstruksi di bawah.)</p></div></div>
+  <div class="split even">
+    <div><h4 style="margin-top:0">(a) CFG → PDA: simulating a leftmost derivation</h4>
+      <ul>
+        <li>Mulai: push <code>$</code> lalu push <code>S</code> (puncak = S).</li>
+        <li>Bila puncak stack = variabel A: pilih (non-deterministik) aturan A → w, pop A, push w (karakter pertama w di puncak).</li>
+        <li>Bila puncak = terminal a: cocokkan dengan input berikutnya; bila sama, pop; bila beda, cabang mati.</li>
+        <li>Bila puncak = <code>$</code> dan input habis: pindah ke state akhir.</li>
+      </ul></div>
+    <div><h4 style="margin-top:0">(b) PDA → CFG (construction idea)</h4>
+      <p>Ubah PDA agar hanya punya satu state akhir, stack kosong saat menerima, dan tiap transisi hanya push <em>atau</em> pop. Buat variabel A<sub>pq</sub> untuk setiap pasangan state (p, q) dengan makna: <strong>A<sub>pq</sub> menurunkan semua string yang membawa PDA dari p (stack kosong relatif) ke q (stack kosong relatif)</strong>. Aturan: A<sub>pq</sub> → A<sub>pr</sub>A<sub>rq</sub> (lewat state tengah r) dan A<sub>pq</sub> → a A<sub>rs</sub> b (push pada transisi pertama, pop simbol yang sama pada transisi terakhir).</p></div>
+  </div>
+  <p><strong>Example 7</strong> — CFG <code>S → aSb | ε</code>, input <strong>aabb</strong>. Stack ditulis puncak di kiri:</p>
+<pre class="code">stack awal : S$                input: aabb
+S → aSb    : aSb$              <span class="c">(pilih aturan 1)</span>
+baca a     : Sb$               <span class="c">sisa input: abb</span>
+S → aSb    : aSbb$
+baca a     : Sbb$              <span class="c">sisa input: bb</span>
+S → ε      : bb$
+baca b     : b$                <span class="c">sisa input: b</span>
+baca b     : $                 <span class="c">sisa input: ε</span>
+$ muncul   : → state akhir     <span class="c">DITERIMA</span></pre>
+</article>
+
+<article class="topic" id="s4-4">
+  <h3><span class="num">4.4</span> Deterministic vs nondeterministic PDA</h3>
+  <div class="grid-3">
+    <div class="card lav"><h4>DPDA → DCFL</h4><p>DPDA mengenali kelas <strong>DCFL</strong> (deterministic CFL) — lebih kecil daripada CFL: palindrom ww<sup>R</sup> adalah CFL tetapi bukan DCFL.</p></div>
+    <div class="card mint"><h4>Nondeterminism adds power</h4><p>Berbeda dengan FA, pada PDA <strong>NPDA ≠ DPDA</strong>.</p></div>
+    <div class="card yellow"><h4>LR(k) = DPDA</h4><p>Grammar LR(k) (Knuth, 1965) ekuivalen dengan DPDA dan menjadi dasar generator parser seperti yacc/bison — sebab itu bahasa pemrograman dirancang agar sintaksnya deterministik.</p></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Machine</th><th>Memory</th><th>Language class</th><th>Can recognize</th><th>Cannot recognize</th></tr></thead><tbody>
+    <tr><td>DFA / NFA</td><td>State berhingga</td><td>Reguler</td><td>(ab)*, kelipatan 3</td><td>a<sup>n</sup>b<sup>n</sup></td></tr>
+    <tr><td>DPDA</td><td>State + 1 stack</td><td>DCFL</td><td>a<sup>n</sup>b<sup>n</sup>, kurung seimbang</td><td>ww<sup>R</sup></td></tr>
+    <tr class="hl"><td>NPDA</td><td>State + 1 stack</td><td>CFL</td><td>ww<sup>R</sup>, palindrom</td><td>a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></td></tr>
+    <tr><td>LBA</td><td>Pita sepanjang input</td><td>Context-sensitive</td><td>a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>, ww</td><td>Halting problem</td></tr>
+    <tr><td>Mesin Turing</td><td>Pita tak berhingga</td><td>Recursively enumerable</td><td>Semua yang dapat dihitung</td><td>Yang tak dapat dihitung</td></tr>
+  </tbody></table></div>
+</article>
+
+<!-- ================= 05 EXAMPLES ================= -->
+<header class="chapter ch-sky" id="examples"><div class="ch-num">05</div><div><div class="kicker">EXAMPLES · PUT IT TOGETHER</div><h2 class="word-reveal">A little grammar, <em>a clear pattern.</em></h2><p>Contoh soal berpenyelesaian dan latihan dengan kunci. Coba dulu sendiri sebelum membuka jawabannya.</p></div></header>
+
+<article class="topic" id="s5-1">
+  <h3><span class="num">5.1</span> Worked examples</h3>
+  <div class="example-grid" style="grid-template-columns:minmax(0,1fr)">
+    <div class="example-card"><span class="tag">EXAMPLE 8 · CHECKING MEMBERSHIP BY DERIVATION</span><h3>Is aabbb ∈ L(G)?</h3><code>S → aSb | A , A → bA | b</code>
+      <pre class="code" style="margin-top:16px">S ⇒ aSb ⇒ aaSbb ⇒ aaAbb ⇒ aabbb   <span class="c">(S→aSb dua kali, S→A, A→b)</span></pre>
+      <p>Jadi aabbb ∈ L(G). <code>A → bA | b</code> menghasilkan b<sup>+</sup> (satu atau lebih b), sehingga bahasanya adalah {a<sup>n</sup>b<sup>m</sup> | m &gt; n ≥ 0}: jumlah b selalu lebih banyak daripada a.</p><div class="string-chips"><span>b</span><span>abb</span><span>bb</span><span>aabbb</span></div></div>
+    <div class="example-card ex-mint"><span class="tag">EXAMPLE 9 · DESIGNING A CFG</span><h3>{a<sup>i</sup>b<sup>j</sup> | i ≠ j}</h3><p style="margin-top:0">Pisahkan dua kasus. <strong>i &gt; j</strong>: samakan sebagian lewat aSb lalu sisakan minimal satu a. <strong>i &lt; j</strong>: sisakan minimal satu b.</p>
+<pre class="code">S → aSb | A | B
+A → aA | a        <span class="c">(kasus a lebih banyak)</span>
+B → bB | b        <span class="c">(kasus b lebih banyak)</span></pre>
+      <p>Uji <strong>aab</strong> (i = 2, j = 1): S ⇒ aSb ⇒ aAb ⇒ aab ✔ (S→aSb, S→A, A→a). String <strong>ab</strong> (i = j) tidak dapat diturunkan: setiap derivasi yang berakhir harus memakai A atau B, yang selalu menyisakan minimal satu a atau b ekstra.</p></div>
+    <div class="example-card ex-yellow"><span class="tag">EXAMPLE 10 · BALANCED PARENTHESES</span><h3>S → (S)S | ε</h3><p style="margin-top:0">Turunkan <strong>(()())</strong>? Pecah menjadi satu pasang kurung luar berisi “()()” dan sisa kosong:</p>
+<pre class="code">S ⇒ (S)S ⇒ ((S)S)S ⇒ (()S)S ⇒ (()(S)S)S ⇒ (()()S)S ⇒ (()())S ⇒ (()())
+<span class="c">(setiap S → ε dipakai di tempat sisa kosong)</span></pre>
+      <p>Setiap “(” membuka satu tingkat rekursi dan “)” menutupnya — inilah alasan kurung seimbang butuh stack pada PDA.</p><div class="string-chips"><span>ε</span><span>()</span><span>()()</span><span>(())</span><span>(()())</span></div></div>
+  </div>
+</article>
+
+<article class="topic" id="s5-2">
+  <h3><span class="num">5.2</span> Practice &amp; answer key</h3>
+  <div class="ex-tools"><p style="margin:0">Delapan soal dari materi. Klik <em>Show answer</em> untuk membuka jawaban singkat.</p><button class="button button-primary" id="toggle-keys" style="padding:12px 22px">Show all answers</button></div>
+  <div class="ex-list">
+    <div class="exercise"><div class="no">1</div><div><p>Buat CFG untuk {a<sup>n</sup>b<sup>3n</sup> | n ≥ 0}.</p><details><summary>Show answer</summary><div class="key"><code>S → aSbbb | ε</code></div></details></div></div>
+    <div class="exercise"><div class="no">2</div><div><p>Buat CFG untuk {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup> | n, m ≥ 0}.</p><details><summary>Show answer</summary><div class="key"><code>S → aSc | B</code> ; <code>B → bB | ε</code></div></details></div></div>
+    <div class="exercise"><div class="no">3</div><div><p>Buat CFG untuk bahasa semua string atas {a, b} yang <strong>bukan</strong> palindrom <span class="muted">(petunjuk: pasangkan ujung-ujung sampai ketemu pasangan berbeda)</span>.</p><details><summary>Show answer</summary><div class="key"><code>S → aSa | bSb | D</code> ; <code>D → aTb | bTa</code> ; <code>T → aT | bT | ε</code><br>(D = ujung berbeda, T = isi bebas)</div></details></div></div>
+    <div class="exercise"><div class="no">4</div><div><p>Grammar <code>S → SS | (S) | ε</code>: buktikan ambigu dengan dua parse tree untuk “()()()”.</p><details><summary>Show answer</summary><div class="key">Tree A: <code>S → SS</code> dengan S kiri = “()”, S kanan = “()()”. Tree B: S kiri = “()()”, S kanan = “()”. Keduanya yield sama, struktur beda.</div></details></div></div>
+    <div class="exercise"><div class="no">5</div><div><p>Ubah <code>S → aSa | bSb | c</code> ke CNF.</p><details><summary>Show answer</summary><div class="key"><code>S → AX | BY | c</code> ; <code>X → SA</code> ; <code>Y → SB</code> ; <code>A → a</code> ; <code>B → b</code></div></details></div></div>
+    <div class="exercise"><div class="no">6</div><div><p>Rancang PDA untuk {a<sup>n</sup>b<sup>2n</sup> | n ≥ 0}.</p><details><summary>Show answer</summary><div class="key">Push dua A tiap membaca a (transisi <code>a, ε → A</code> lalu <code>ε, ε → A</code>); tiap b pop satu A; terima di $. Atau push satu A tiap a lalu b dibaca berpasangan dua-dua.</div></details></div></div>
+    <div class="exercise"><div class="no">7</div><div><p>Buktikan {ww | w ∈ {a,b}*} bukan CFL dengan pumping lemma <span class="muted">(petunjuk: pilih s = a<sup>p</sup>b<sup>p</sup>a<sup>p</sup>b<sup>p</sup>)</span>.</p><details><summary>Show answer</summary><div class="key">vxy (|vxy| ≤ p) paling banyak menjangkau dua blok berdekatan. Memompa mengubah satu blok saja atau dua blok bertetangga sehingga paruh kiri ≠ paruh kanan; tak ada pemecahan yang bertahan.</div></details></div></div>
+    <div class="exercise"><div class="no">8</div><div><p>Apakah CFL tertutup terhadap komplemen? Buktikan secara tidak langsung.</p><details><summary>Show answer</summary><div class="key">Andaikan tertutup terhadap komplemen. Karena tertutup terhadap union, maka irisan L₁ ∩ L₂ = (L₁<sup>c</sup> ∪ L₂<sup>c</sup>)<sup>c</sup> juga CFL. Padahal irisan tidak tertutup (contoh a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>). Kontradiksi.</div></details></div></div>
+  </div>
+</article>
+
+<article class="topic" id="cheat">
+  <h3><span class="num">✳</span> Cheat sheet</h3>
+  <div class="cheat">
+    <div><b>CFG</b><span>G = (V, Σ, R, S); aturan A → γ; menghasilkan CFL.</span></div>
+    <div><b>Chomsky level</b><span>Tipe 2: Regular ⊂ CFL ⊂ CSL ⊂ RE; mesin: PDA.</span></div>
+    <div><b>Why</b><span>Mengatasi batas FA: struktur bersarang &amp; penghitungan tak terbatas (rekursi ≈ stack).</span></div>
+    <div><b>Tools</b><span>Derivasi, parse tree, ambiguitas, CNF, CYK, pumping lemma.</span></div>
+    <div><b>PDA</b><span>NFA-ε + stack; CFL ⇔ PDA; DPDA ⊊ NPDA (DCFL ⊊ CFL).</span></div>
+    <div><b>Closure</b><span>Tertutup: ∪, ·, *, reversal, ∩ reguler. Tidak: ∩, komplemen.</span></div>
+    <div style="grid-column:1/-1"><b>Decidable</b><span>w ∈ L? , L = ∅? , L berhingga? Ya. L = Σ*, L₁ = L₂, ambigu? Tidak.</span></div>
+  </div>
+</article>
+
+<article class="topic" id="refs">
+  <h3><span class="num">✳</span> Further reading</h3>
+  <ul class="refs">
+    <li>Sipser, M. <em>Introduction to the Theory of Computation</em> (Bab 2: Context-Free Languages) — buku acuan utama.</li>
+    <li>Hopcroft, Motwani, Ullman. <em>Introduction to Automata Theory, Languages, and Computation</em> — bab CFG, PDA, normal form.</li>
+    <li>UT Austin lecture notes (Elaine Rich), Context-Free Grammars:<a href="https://cs.utexas.edu/~cline/ear/automata/CS341-Fall-2004-Packet/1-LectureNotes/ContextFree.pdf" target="_blank" rel="noopener">cs.utexas.edu/~cline/ear/automata/CS341-Fall-2004-Packet/1-LectureNotes/ContextFree.pdf</a></li>
+    <li>University of Rhode Island slides, Context-Free Languages (CNF, pumping lemma):<a href="https://homepage.cs.uri.edu/faculty/hamel/courses/2015/spring2015/csc544/lecture-notes/05-context-free-languages.pdf" target="_blank" rel="noopener">homepage.cs.uri.edu/faculty/hamel/courses/2015/spring2015/csc544/lecture-notes/05-context-free-languages.pdf</a></li>
+    <li>Fordham University slides, CFLs and PDAs (CNF conversion):<a href="https://storm.cis.fordham.edu/leeds/cisc4090/Lecture3.pdf" target="_blank" rel="noopener">storm.cis.fordham.edu/leeds/cisc4090/Lecture3.pdf</a></li>
+    <li>University of Waterloo notes, Pushdown Automata:<a href="https://cs.uwaterloo.ca/~s4bendav/files/CS360S21Lec12.pdf" target="_blank" rel="noopener">cs.uwaterloo.ca/~s4bendav/files/CS360S21Lec12.pdf</a></li>
+    <li>Florida Tech notes, Pushdown Automata (transition examples):<a href="https://cs.fit.edu/~dmitra/FormaLang/Lectures/PushdownAutomata.pdf" target="_blank" rel="noopener">cs.fit.edu/~dmitra/FormaLang/Lectures/PushdownAutomata.pdf</a></li>
+  </ul>
+  
+</article>
+
+</div><!-- /lesson-body -->
+</div><!-- /lesson-layout -->
+
+<section class="next-lesson"><div><div class="section-kicker">YOU MADE IT THROUGH THE GRAMMAR</div><h2 class="word-reveal">Ready to see theory<br>in the <em>real world?</em></h2><p>Lihat bagaimana bahasa formal dan automata mendukung teknologi yang kita pakai setiap hari.</p><a class="button button-primary" href="applications.html">Explore applications <span>↗</span></a></div><div class="next-orb">⌘</div></section>
+</main>
+<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><span>Made for curious minds · 2026</span><div><a href="index.html">Home</a><a href="applications.html">Applications</a></div></footer>
+</body>
+</html>

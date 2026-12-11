@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jelajahi Context Free Grammar, bahasa formal, dan automata dalam ruang belajar digital yang interaktif.">
+<title>Little Theory Lab — Explore the language of computers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="noise"></div><div class="scroll-progress" id="progress"></div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><button class="menu-toggle" aria-label="Buka menu">☰</button><nav class="nav-links"><a class="active" href="index.html">Home</a><a href="cfg.html">Learn CFG <span>↗</span></a><a href="applications.html">Applications <span>↗</span></a></nav><a class="nav-cta" href="cfg.html">Start exploring <span>↗</span></a></header>
+
+<main>
+<section class="hero home-hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> A tiny universe of big ideas</div>
+    <h1 class="word-reveal">THE LANGUAGE<br><span class="gradient-text">BEHIND</span> COMPUTERS<span class="period">.</span></h1>
+    <p class="hero-lead">Selamat datang di ruang belajar yang playful: tempat grammar menjadi struktur, mesin menjadi logika, dan teori yang abstrak mulai masuk akal.</p>
+    <div class="hero-actions"><a class="button button-primary" href="cfg.html">Explore the lab <span>↗</span></a><a class="text-link" href="#chapters">Discover the topics <span>↓</span></a></div>
+    <div class="hero-meta"><span><i class="meta-star">✳</i> Learn at your own pace</span><span>FORMAL LANGUAGES · AUTOMATA</span></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustrasi planet dan objek digital"><svg class="art-svg" viewBox="0 0 600 520" aria-hidden="true"><defs><radialGradient id="sph" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#e6dcff"/><stop offset=".45" stop-color="#8f72f2"/><stop offset="1" stop-color="#3b2299"/></radialGradient><radialGradient id="shade" cx="72%" cy="78%" r="62%"><stop offset="0" stop-color="#190c55" stop-opacity=".38"/><stop offset="1" stop-color="#190c55" stop-opacity="0"/></radialGradient><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs><circle cx="300" cy="262" r="218" fill="none" stroke="#3f26a8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 9"/><g class="bob"><ellipse cx="300" cy="452" rx="130" ry="16" fill="#3f26a8" opacity=".28" filter="url(#soft)"/><g transform="rotate(-22 300 262)"><ellipse cx="300" cy="262" rx="252" ry="66" fill="none" stroke="#3f26a8" stroke-width="20" opacity=".14"/><ellipse cx="300" cy="262" rx="252" ry="66" fill="none" stroke="#efe9ff" stroke-width="13" opacity=".3"/></g><circle cx="300" cy="260" r="135" fill="url(#sph)"/><circle cx="300" cy="260" r="135" fill="url(#shade)"/><text x="300" y="262" text-anchor="middle" dominant-baseline="central" font-size="118" fill="#fff" font-family="DM Mono, monospace">⌘</text><g transform="rotate(-22 300 262)"><path d="M48 262 A252 66 0 0 0 552 262" fill="none" stroke="#3f26a8" stroke-width="20"/><path d="M48 262 A252 66 0 0 0 552 262" fill="none" stroke="#efe9ff" stroke-width="13"/></g></g></svg><div class="planet planet-small">{ }</div><div class="planet planet-pink">✳</div><div class="float-card code-float"><small>GRAMMAR RULE</small><strong>S → aSb</strong><span>ε = empty string</span></div><div class="float-card chip-float"><span class="chip-icon">⌁</span><span>logic<br><b>in motion</b></span></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">·</div><div class="art-caption">FIG. 01 / THE THEORYVERSE</div></div>
+  <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+</section>
+
+<section class="intro-section section-pad">
+  <div class="section-kicker">01 / THE BIG PICTURE</div>
+  <div class="intro-grid">
+    <h2 class="word-reveal">A universe built<br>from <em>rules</em> and<br>relationships.</h2>
+    <div class="intro-text">
+      <p>Komputer memproses instruksi dengan aturan yang terstruktur. Teori bahasa formal dan automata membantu kita memahami bagaimana simbol disusun, bagaimana sebuah bahasa dikenali, dan bagaimana mesin memprosesnya.</p>
+      <p class="muted">Di lab ini kamu mempelajari konsepnya lewat penjelasan, visualisasi, simulator interaktif, dan contoh soal lengkap dengan kunci jawaban.</p></div>
+  </div>
+  <div class="symbol-strip"><span>Σ</span><span>→</span><span>{ }</span><span>λ</span><span>⊂</span><span>δ</span><span>∅</span><span>✳</span></div>
+</section>
+
+<section class="chapters-section section-pad" id="chapters">
+  <div class="section-heading"><div><div class="section-kicker">02 / WHAT'S INSIDE</div><h2 class="word-reveal">Five chapters, <em>one flow.</em></h2></div><p>Peta materi Context-Free Grammar &amp; Language. Klik salah satu bab untuk langsung loncat ke sana.</p></div>
+  <div class="chapter-grid">
+    <a class="chapter-card c-lav" href="cfg.html#what"><b class="n">01 / WHAT</b><h3>What are CFG and CFL?</h3><p>Aturan produksi, definisi formal G = (V, Σ, R, S), dan posisi CFG di hierarki Chomsky.</p><span class="go">Start here ↗</span></a>
+    <a class="chapter-card c-mint" href="cfg.html#why"><b class="n">02 / WHY</b><h3>Why do we need CFG?</h3><p>Apa yang tidak bisa dilakukan bahasa reguler, dan mengapa struktur bersarang butuh rekursi.</p><span class="go">See why ↗</span></a>
+    <a class="chapter-card c-yellow" href="cfg.html#how"><b class="n">03 / HOW</b><h3>How CFG works</h3><p>Derivasi, parse tree, ambiguitas, merancang grammar, CNF, CYK, pumping lemma, decidability.</p><span class="go">Learn how ↗</span></a>
+    <a class="chapter-card c-pink" href="cfg.html#machine"><b class="n">04 / MACHINE</b><h3>Pushdown Automata</h3><p>PDA, stack, dan ekuivalensi CFG ↔ PDA, lengkap dengan simulator yang bisa kamu jalankan.</p><span class="go">Try the simulator ↗</span></a>
+    <a class="chapter-card c-sky" href="cfg.html#examples"><b class="n">05 / EXAMPLES</b><h3>Examples &amp; practice</h3><p>Contoh berpenyelesaian, delapan latihan dengan kunci, cheat sheet, dan referensi.</p><span class="go">Test yourself ↗</span></a>
+  </div>
+</section>
+
+<section class="paths-section section-pad" id="learning-path">
+  <div class="section-heading"><div><div class="section-kicker">03 / CHOOSE YOUR PATH</div><h2 class="word-reveal">Two doors. One <em>universe.</em></h2></div><p>Mulai dari aturan pembentuk bahasa, lalu lihat bagaimana konsep tersebut dipakai dalam teknologi.</p></div>
+  <div class="path-grid">
+    <a class="path-card path-lavender" href="cfg.html"><div class="card-topline"><span>LEARNING PATH 01</span><span class="card-arrow">↗</span></div><div class="path-visual cfg-visual"><div class="mini-orbit"></div><div class="syntax-bubble">S → aSb</div><div class="syntax-bubble bubble-two">aabb</div><div class="syntax-star">✳</div><div class="syntax-dot"></div></div><div class="path-content"><div class="tag">GRAMMAR &amp; LANGUAGE</div><h3>Context Free<br>Grammar</h3><p>Kenali aturan produksi, Context Free Language, hierarki Chomsky, parse tree, dan Pushdown Automaton.</p><div class="card-bottom"><span>Explore the structure</span><span>↗</span></div></div></a>
+    <a class="path-card path-mint" href="applications.html"><div class="card-topline"><span>LEARNING PATH 02</span><span class="card-arrow">↗</span></div><div class="path-visual app-visual"><div class="circuit-ring ring-a"></div><div class="circuit-ring ring-b"></div><div class="core-chip">CPU</div><div class="node node-a">01</div><div class="node node-b">02</div><div class="node node-c">03</div><div class="circuit-line"></div></div><div class="path-content"><div class="tag">THEORY IN PRACTICE</div><h3>Formal Languages<br>&amp; Automata</h3><p>Temukan peran teori bahasa formal dan automata dalam compiler, pencarian pola, dokumen terstruktur, dan sistem digital.</p><div class="card-bottom"><span>Explore real applications</span><span>↗</span></div></div></a>
+  </div>
+</section>
+
+<section class="fact-section section-pad">
+  <div class="section-heading"><div><div class="section-kicker">04 / THREE QUICK FACTS</div><h2 class="word-reveal">Three things <em>worth remembering.</em></h2></div></div>
+  <div class="fact-grid">
+    <div class="fact"><span class="big">a<sup>n</sup>b<sup>n</sup></span><p><strong>Tidak reguler, tetapi context-free.</strong> Finite automata tidak bisa menghitung tanpa batas; stack bisa.</p></div>
+    <div class="fact"><span class="big">O(n³) → O(n)</span><p><strong>Parsing CFG umum dengan CYK</strong> butuh O(n³); subkelas deterministik LL(k)/LR(k) cukup O(n).</p></div>
+    <div class="fact"><span class="big">CFG ⇔ PDA</span><p><strong>Sebuah bahasa context-free</strong> jika dan hanya jika ada Pushdown Automaton yang mengenalinya.</p></div>
+  </div>
+</section>
+
+<section class="quote-section"><div class="quote-orb">✳</div><div class="section-kicker">A NOTE FROM THE LAB</div><h2 class="word-reveal">“Complex ideas become clearer when we <em>see the pattern.</em>”</h2><p>Understand the rules. Follow the process. Connect the ideas.</p></section>
+</main>
+<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>LITTLE THEORY <b>LAB</b></span></a><span>Made for curious minds · 2026</span><div><a href="cfg.html">CFG</a><a href="applications.html">Applications</a></div></footer>
+</body>
+</html>
